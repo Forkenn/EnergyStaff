@@ -7,6 +7,7 @@ from fastapi_users import (
     FastAPIUsers, BaseUserManager, IntegerIDMixin
 )
 from fastapi_users.db import SQLAlchemyUserDatabase
+from fastapi_users.password import PasswordHelper
 
 from src.exceptions import LoginBadCredentials
 from src.auth.tools import get_user_db
@@ -56,6 +57,9 @@ class UserManager(IntegerIDMixin, BaseUserManager[User, int]):
 
 async def get_user_manager(user_db: SQLAlchemyUserDatabase = Depends(get_user_db)):
     yield UserManager(user_db)
+
+def get_password_helper() -> PasswordHelper:
+    return PasswordHelper()
 
 fastapi_users = FastAPIUsers[User, int](get_user_manager, [auth_backend])
 current_active_user = fastapi_users.current_user(active=True)

@@ -10,6 +10,7 @@ dumper
 
 # Production files
 nginx.conf
+.env.prod
 docker-compose.prod.yml
 open_prod.sh
 close_prod.sh

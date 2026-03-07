@@ -13,6 +13,10 @@ DB_HOST = os.environ.get('DB_HOST')
 DB_PORT = os.environ.get('DB_PORT')
 DB_NAME = os.environ.get('DB_NAME')
 
+ADMIN_NAME = os.environ.get('ADMIN_NAME')
+ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD')
+
 SECRET_TOKEN = os.environ.get('SECRET_TOKEN')
 TOKEN_EXPIRE_SECONDS = 259200
 COOKIE_NAME = "energystaff_token"
